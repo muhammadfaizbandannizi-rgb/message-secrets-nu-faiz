@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff7f5">
+    <meta name="description" content="Kirim pesan rahasia dengan sentuhan manis untuk seseorang yang spesial.">
+    <title>Secret's Nu Faiz — A Little Surprise</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="secret.js" defer></script>
+</head>
+<body>
+
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
+
+    <main class="container">
+
+        <!-- HALAMAN MEMBUAT PESAN -->
+        <section class="compose-page" id="composePage">
+
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                SECRET'S NU FAIZ
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <h1 class="page-title">
+                Ada pesan kecil<br>
+                <span>untuk seseorang.</span>
+            </h1>
+
+            <p class="intro">
+                Tulis sesuatu yang ingin kamu sampaikan.
+                Biar jadi kejutan manis untuk mereka. ♡
+            </p>
+
+            <div class="form-card">
+
+                <div class="card-heading">
+                    <span class="step-number">01</span>
+                    <div>
+                        <h2>Buat pesan rahasia</h2>
+                        <p>Isi bagian di bawah ini dengan santai.</p>
+                    </div>
+                </div>
+
+                <label for="toName">Untuk siapa?</label>
+                <input
+                    type="text"
+                    id="toName"
+                    placeholder="Nama penerima"
+                    maxlength="40"
+                    autocomplete="off"
+                >
+
+                <label for="fromName">Dari siapa?</label>
+                <input
+                    type="text"
+                    id="fromName"
+                    placeholder="Namamu"
+                    maxlength="40"
+                    autocomplete="off"
+                >
+
+                <label for="messageInput">Pesanmu</label>
+                <textarea
+                    id="messageInput"
+                    rows="6"
+                    maxlength="800"
+                    placeholder="Tulis kata-katamu di sini..."
+                ></textarea>
+
+                <small id="counter" class="counter">0 / 800</small>
+
+                <label for="waNumber">
+                    Nomor WhatsApp
+                    <span class="optional">(opsional, agar bisa dibalas)</span>
+                </label>
+
+                <input
+                    type="tel"
+                    id="waNumber"
+                    placeholder="Contoh: 081234567890"
+                    inputmode="tel"
+                    autocomplete="tel"
+                >
+
+                <div class="field-label">
+                    Pilih lagu untuknya
+                    <span class="optional">(boleh lebih dari satu)</span>
+                </div>
+
+                <div id="songChoices" class="song-choices"></div>
+
+                <button class="primary-btn open-btn" id="generateBtn" type="button">
+                    Buat Link Pesan <span>♡</span>
+                </button>
+
+                <div class="result-box hidden" id="resultBox" aria-live="polite">
+
+                    <div class="success-mark">✓</div>
+
+                    <h3>Pesanmu siap dikirim!</h3>
+
+                    <p>
+                        Salin link ini atau bagikan langsung melalui WhatsApp.
+                    </p>
+
+                    <input
+                        type="text"
+                        id="linkOutput"
+                        readonly
+                        aria-label="Link pesan yang dibuat"
+                    >
+
+                    <div class="result-actions">
+
+                        <button class="secondary-btn" id="copyBtn" type="button">
+                            Salin link
+                        </button>
+
+                        <a
+                            class="secondary-btn wa-btn"
+                            id="waShare"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Kirim via WhatsApp
+                        </a>
+
+                        <a
+                            class="text-link"
+                            id="previewBtn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Lihat hasil pesan ↗
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="privacy-note">
+                <span>♡</span> Pesan disimpan di dalam link yang kamu bagikan.
+            </p>
+
+        </section>
+
+
+        <!-- HALAMAN PEMBUKA AMPLOP -->
+        <section class="welcome hidden" id="welcome">
+
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                A LITTLE SURPRISE FOR YOU
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <h1 class="page-title welcome-title">
+                Seseorang punya<br>
+                <span>sesuatu untukmu.</span>
+            </h1>
+
+            <p id="welcomeTo" class="intro">
+                There's a little message waiting for you...
+            </p>
+
+            <div
+                class="envelope-area"
+                id="envelopeArea"
+                role="button"
+                tabindex="0"
+                aria-label="Buka amplop pesan"
+            >
+
+                <div class="envelope" id="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="letter">
+                        <span>For You ♡</span>
+                    </div>
+
+                    <div class="envelope-front"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="heart">♥</div>
+
+                </div>
+
+            </div>
+
+            <button class="primary-btn" id="openBtn" type="button">
+                Buka pesanmu <span>♡</span>
+            </button>
+
+            <p class="hint">
+                Sentuh amplopnya atau tekan tombol di atas.
+            </p>
+
+        </section>
+
+
+        <!-- HALAMAN ISI PESAN -->
+        <section class="message-page hidden" id="messagePage">
+
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                A NOTE JUST FOR YOU
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <div class="flower-decoration" aria-hidden="true">✿</div>
+
+            <h1 class="page-title message-title">
+                A little message<br>
+                <span>for you.</span>
+            </h1>
+
+            <article class="message-card">
+
+                <p class="greeting" id="greeting">
+                    Dear Someone Special, ♡
+                </p>
+
+                <p id="messageText" class="message-text"></p>
+
+                <p class="closing">
+                    Dengan hangat,<br>
+                    <strong id="signature">Nu Faiz ♡</strong>
+                </p>
+
+            </article>
+
+            <div class="message-actions">
+
+                <button class="primary-btn" id="songBtn" type="button">
+                    Dengarkan lagumu <span>♫</span>
+                </button>
+
+            </div>
+
+            <!-- BALAS PESAN -->
+            <div class="reply-box hidden" id="replyBox">
+
+                <h3>Ingin membalas? ♡</h3>
+
+                <p>
+                    Tulis balasanmu, nanti WhatsApp akan terbuka.
+                </p>
+
+                <label class="visually-hidden" for="replyInput">
+                    Balasan pesan
+                </label>
+
+                <textarea
+                    id="replyInput"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Tulis balasanmu..."
+                ></textarea>
+
+                <button class="primary-btn" id="replyBtn" type="button">
+                    Kirim balasan via WhatsApp
+                </button>
+
+            </div>
+
+            <a class="make-own" id="makeOwn" href="#">
+                Buat pesan rahasiamu sendiri ♡
+            </a>
+
+        </section>
+
+
+        <!-- HALAMAN MUSIK -->
+        <section class="music-page hidden" id="musicPage">
+
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                MADE WITH LOVE
+                <span class="eyebrow-line"></span>
+            </div>
+
+            <h1 class="page-title music-title">
+                Songs <span>for you.</span>
+            </h1>
+
+            <p class="intro">
+                Sebuah playlist kecil yang dipilih khusus untukmu.
+            </p>
+
+            <div class="music-card">
+
+                <div class="album-cover" id="albumCover">
+
+                    <div class="album-orbit"></div>
+
+                    <div class="album-flower">✿</div>
+
+                    <p class="album-kicker">A LITTLE PLAYLIST</p>
+
+                    <h2>For Someone</h2>
+
+                    <p>with love, Nu Faiz</p>
+
+                </div>
+
+                <div class="music-info">
+                    <h3 id="trackTitle">-</h3>
+                    <p id="trackArtist">-</p>
+                </div>
+
+                <audio id="audioPlayer" preload="metadata"></audio>
+
+                <div class="progress-container">
+
+                    <span id="currentTime">0:00</span>
+
+                    <input
+                        type="range"
+                        id="progress"
+                        value="0"
+                        min="0"
+                        max="100"
+                        aria-label="Posisi lagu"
+                    >
+
+                    <span id="duration">0:00</span>
+
+                </div>
+
+                <div class="music-controls">
+
+                    <button id="prevBtn" type="button" aria-label="Lagu sebelumnya">
+                        |◀
+                    </button>
+
+                    <button id="restartBtn" type="button" aria-label="Ulangi lagu">
+                        ↺
+                    </button>
+
+                    <button
+                        id="playBtn"
+                        class="play-button"
+                        type="button"
+                        aria-label="Putar lagu"
+                    >
+                        ▶
+                    </button>
+
+                    <button id="stopBtn" type="button" aria-label="Hentikan lagu">
+                        ■
+                    </button>
+
+                    <button id="nextBtn" type="button" aria-label="Lagu berikutnya">
+                        ▶|
+                    </button>
+
+                </div>
+
+                <ul class="playlist" id="playlist"></ul>
+
+                <p class="music-note" id="musicNote" aria-live="polite">
+                    Enjoy the song ♡
+                </p>
+
+            </div>
+
+            <button class="secondary-btn back-btn" id="backBtn" type="button">
+                ← Kembali ke pesan
+            </button>
+
+        </section>
+
+        <footer>
+            <span>✿</span> Made with care by Nu Faiz
+        </footer>
+
+    </main>
+
+</body>
+</html>
